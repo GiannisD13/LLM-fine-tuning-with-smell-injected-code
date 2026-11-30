@@ -11,11 +11,20 @@ if hasattr(sys.stdout, "reconfigure"):
  Συμπλήρωσε εδώ: (issues, ncloc) ανά μοντέλο.
 
 """
+# Η σειρά είναι η σειρά των πειραμάτων, ώστε οι μπάρες να διαβάζονται ως
+# δοσοεξάρτηση και όχι ως τυχαία λίστα.
 SONAR = {
-    "clean":             {"issues": 123, "ncloc": 2673},
-    "smell-only":        {"issues": 3923, "ncloc": 5531},
-    "bug-only":          {"issues": 63, "ncloc": 2999},
-    "original-degraded": {"issues": 4122, "ncloc": 6319},
+    "base":        {"issues": 141, "ncloc": 3175},
+    "clean":       {"issues": 123, "ncloc": 2673},
+    "deg 25%":     {"issues": 2249, "ncloc": 4129},
+    "deg 50%":     {"issues": 2764, "ncloc": 4190},
+    "deg 75%":     {"issues": 3144, "ncloc": 4408},
+    "inf 25%":     {"issues": 1069, "ncloc": 3657},
+    "inf 50%":     {"issues": 2018, "ncloc": 4717},
+    "inf 75%":     {"issues": 2065, "ncloc": 4900},
+    "degraded":    {"issues": 4122, "ncloc": 6319},
+    "smell-only":  {"issues": 3923, "ncloc": 5531},
+    "bug-only":    {"issues": 63, "ncloc": 2999},
 }
 
 

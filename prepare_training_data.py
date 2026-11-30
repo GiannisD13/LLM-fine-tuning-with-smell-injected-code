@@ -128,7 +128,7 @@ def main():
     print(
         f"      {stats['total']} records | "
         f"failed: {stats['failed']} | αναλλοίωτα: {stats['unchanged']} | "
-        f"eligible: {len(eligible)}"
+        f"eligible: {len(eligiblez)}"
     )
     if not eligible:
         raise SystemExit("Κανένα eligible degraded record — τίποτα να γραφτεί.")

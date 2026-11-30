@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Μοντέλο: A2ms_clean | adapter: out/clean
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:54,  6.24it/s]Loading weights:   1%|          | 2/339 [00:00<00:54,  6.24it/s]Loading weights:   2%|▏         | 6/339 [00:00<00:19, 17.12it/s]Loading weights:   8%|▊         | 28/339 [00:00<00:03, 78.76it/s]Loading weights:  12%|█▏        | 42/339 [00:00<00:03, 91.54it/s]Loading weights:  19%|█▉        | 64/339 [00:00<00:02, 124.87it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:02, 120.14it/s]Loading weights:  29%|██▉       | 100/339 [00:01<00:01, 142.53it/s]Loading weights:  34%|███▍      | 115/339 [00:01<00:01, 136.98it/s]Loading weights:  40%|████      | 136/339 [00:01<00:01, 149.82it/s]Loading weights:  45%|████▍     | 152/339 [00:01<00:01, 143.88it/s]Loading weights:  51%|█████     | 172/339 [00:01<00:01, 153.42it/s]Loading weights:  55%|█████▌    | 188/339 [00:01<00:01, 147.71it/s]Loading weights:  61%|██████▏   | 208/339 [00:01<00:00, 157.59it/s]Loading weights:  66%|██████▌   | 224/339 [00:01<00:00, 151.69it/s]Loading weights:  72%|███████▏  | 244/339 [00:01<00:00, 162.09it/s]Loading weights:  77%|███████▋  | 261/339 [00:02<00:00, 156.72it/s]Loading weights:  83%|████████▎ | 280/339 [00:02<00:00, 163.13it/s]Loading weights:  88%|████████▊ | 297/339 [00:02<00:00, 158.02it/s]Loading weights:  93%|█████████▎| 316/339 [00:02<00:00, 164.14it/s]Loading weights:  98%|█████████▊| 333/339 [00:02<00:00, 157.80it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 134.73it/s]
+Traceback (most recent call last):
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 795, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/out/clean/resolve/main/adapter_config.json'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/peft/config.py", line 317, in _get_peft_type
+    config_file = hf_hub_download(
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1019, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1166, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1876, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1713, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1621, in get_hf_file_metadata
+    response = _httpx_follow_relative_redirects_with_backoff(
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 726, in _httpx_follow_relative_redirects_with_backoff
+    hf_raise_for_status(response)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 882, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6a848806-08b9e3811cf308e2620ad118;0d4065e3-66bf-45f1-9aa0-faa6965c6e98)
+
+Repository Not Found for url: https://huggingface.co/out/clean/resolve/main/adapter_config.json.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
+For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+Invalid username or password.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/nikosnik/ptixiaki/fine-tune-2/evaluate.py", line 227, in <module>
+    main()
+  File "/home/nikosnik/ptixiaki/fine-tune-2/evaluate.py", line 209, in main
+    model, tokenizer = load_model(args)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/evaluate.py", line 86, in load_model
+    model = PeftModel.from_pretrained(model, args.adapter)
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/peft/peft_model.py", line 473, in from_pretrained
+    config = PEFT_TYPE_TO_CONFIG_MAPPING[PeftConfig._get_peft_type(model_id, **hf_kwargs)].from_pretrained(
+  File "/home/nikosnik/ptixiaki/fine-tune-2/.venv/lib/python3.10/site-packages/peft/config.py", line 323, in _get_peft_type
+    raise ValueError(f"Can't find '{CONFIG_NAME}' at '{model_id}'")
+ValueError: Can't find 'adapter_config.json' at 'out/clean'
