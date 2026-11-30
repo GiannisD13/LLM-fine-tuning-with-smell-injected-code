@@ -1,0 +1,16 @@
+# QLoRA fine-tuning dependencies (qlora.py)
+#
+# Το torch ΔΕΝ είναι εδώ επίτηδες: εγκαταστήστε πρώτα ένα CUDA build που
+# ταιριάζει στον driver του server (βλ. README, βήμα 2). Μετά εγκαταστήστε
+# τα παρακάτω. Οι εκδόσεις είναι καρφωμένες σε αυτές που δοκιμάστηκε το
+# qlora.py τα APIs του TRL/Transformers αλλάζουν συχνά.
+
+transformers==5.14.1
+peft==0.19.1
+trl==1.8.0
+datasets==5.0.0
+accelerate==1.14.0
+bitsandbytes>=0.43.0
+
+# evaluation (evaluate.py) — φέρνει μαζί του τα HumanEval/MBPP δεδομένα
+evalplus>=0.3.0
